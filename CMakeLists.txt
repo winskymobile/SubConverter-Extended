@@ -86,6 +86,28 @@ ADD_CUSTOM_COMMAND(
 ADD_CUSTOM_TARGET(dashboard_resource
     DEPENDS "${DASHBOARD_HTML_GENERATED}")
 
+SET(CONSOLE_HTML_SOURCE
+    "${CMAKE_SOURCE_DIR}/resources/console/index.html")
+SET(CONSOLE_HTML_GENERATED
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/console_page.html.inc")
+IF(NOT EXISTS "${CONSOLE_HTML_SOURCE}")
+    MESSAGE(FATAL_ERROR
+        "Console source is missing: ${CONSOLE_HTML_SOURCE}")
+ENDIF()
+ADD_CUSTOM_COMMAND(
+    OUTPUT "${CONSOLE_HTML_GENERATED}"
+    COMMAND "${CMAKE_COMMAND}"
+            "-DINPUT_FILE=${CONSOLE_HTML_SOURCE}"
+            "-DOUTPUT_FILE=${CONSOLE_HTML_GENERATED}"
+            -P "${CMAKE_SOURCE_DIR}/cmake/embed_console.cmake"
+    DEPENDS
+        "${CONSOLE_HTML_SOURCE}"
+        "${CMAKE_SOURCE_DIR}/cmake/embed_console.cmake"
+    COMMENT "Embedding Console HTML"
+    VERBATIM)
+ADD_CUSTOM_TARGET(console_resource
+    DEPENDS "${CONSOLE_HTML_GENERATED}")
+
 SET(SUBCONVERTER_RUNTIME_SOURCES
     src/runtime/blocking_io_executor.cpp
     src/runtime/compute_executor.cpp
@@ -108,6 +130,7 @@ SET(SUBCONVERTER_RUNTIME_SOURCES
     src/handler/dashboard_auth.cpp
     src/handler/dashboard_auth_limiter.cpp
     src/handler/dashboard_page.cpp
+    src/handler/console_page.cpp
     src/handler/cocr_source_url.cpp
     src/handler/cache_storage.cpp
     src/handler/conversion_pipeline.cpp
@@ -156,7 +179,7 @@ SET(SUBCONVERTER_RUNTIME_SOURCES
 ADD_EXECUTABLE(${BUILD_TARGET_NAME}
     ${SUBCONVERTER_RUNTIME_SOURCES}
     src/main.cpp)
-ADD_DEPENDENCIES(${BUILD_TARGET_NAME} dashboard_resource)
+ADD_DEPENDENCIES(${BUILD_TARGET_NAME} dashboard_resource console_resource)
 TARGET_INCLUDE_DIRECTORIES(${BUILD_TARGET_NAME} PRIVATE
     src
     "${CMAKE_CURRENT_BINARY_DIR}")

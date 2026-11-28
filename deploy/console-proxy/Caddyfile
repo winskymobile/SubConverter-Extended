@@ -1,0 +1,5 @@
+:80 {
+	@console_root path /
+	rewrite @console_root /console/
+	reverse_proxy subconverter-extended:25500
+}

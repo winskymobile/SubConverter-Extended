@@ -1227,6 +1227,18 @@ int WebServer::start_web_server_multi(listener_args *args) {
                      req.get_header_value("Access-Control-Request-Headers"));
     }
     res.set_header("Access-Control-Allow-Origin", "*");
+    // cpp-httplib serves mounted files before registered routes. Keep the
+    // embedded console authoritative even when the configured static root
+    // happens to contain a file at /console/index.html.
+    if (req.method == "GET" || req.method == "HEAD") {
+      const responseRoute *route =
+          findResponseRoute(responses, req.method, req.path);
+      if (route && (route->path == "/console" ||
+                    route->path == "/console/")) {
+        makeHandler(*route, this)(req, res);
+        return httplib::Server::HandlerResponse::Handled;
+      }
+    }
     return httplib::Server::HandlerResponse::Unhandled;
   });
   for (auto &x : redirect_map) {

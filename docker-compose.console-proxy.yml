@@ -1,0 +1,34 @@
+# Optional local root-path proxy. Use with Docker Compose v2.24+:
+# docker compose -f docker-compose.yml -f docker-compose.console-proxy.yml up -d
+services:
+  subconverter-extended:
+    # The proxy becomes the only host-published entry on port 25500.
+    ports: !override []
+    environment:
+      # Trust the fixed proxy address only, so Dashboard throttling can use the
+      # client address forwarded by Caddy instead of grouping all clients.
+      SUBCONVERTER_DASHBOARD_CLIENT_IP_HEADER: x-forwarded-for
+      SUBCONVERTER_DASHBOARD_TRUSTED_PROXY_CIDRS: "172.30.255.2/32"
+    networks:
+      console-proxy:
+        ipv4_address: 172.30.255.3
+
+  console-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - subconverter-extended
+    ports:
+      - "25500:80/tcp"
+    volumes:
+      - "./deploy/console-proxy/Caddyfile:/etc/caddy/Caddyfile:ro"
+    networks:
+      console-proxy:
+        ipv4_address: 172.30.255.2
+
+networks:
+  console-proxy:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.255.0/29

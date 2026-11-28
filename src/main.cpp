@@ -18,6 +18,7 @@
 #include "handler/curl_handle_pool.h"
 #include "handler/dashboard_auth.h"
 #include "handler/conversion_service.h"
+#include "handler/console_page.h"
 #include "handler/dashboard_page.h"
 #include "handler/inspect_page.h"
 #include "handler/interfaces.h"
@@ -384,6 +385,10 @@ int main(int argc, char *argv[]) {
                             version_page::page);
   webServer.append_response("GET", "/inspect", "text/html; charset=utf-8",
                             inspect_page::page);
+  webServer.append_response("GET", "/console", "text/html; charset=utf-8",
+                            console_page::redirectToSlash);
+  webServer.append_response("GET", "/console/", "text/html; charset=utf-8",
+                            console_page::page);
   if (global.statisticsEnabled) {
     webServer.append_response(
         "GET", "/dashboard", "text/html; charset=utf-8",
@@ -399,6 +404,7 @@ int main(int argc, char *argv[]) {
         return "User-agent: *\n"
                "Disallow: /version\n"
                "Disallow: /inspect\n"
+               "Disallow: /console\n"
                "Disallow: /dashboard\n"
                "Disallow: /v\n";
       });

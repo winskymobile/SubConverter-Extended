@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="color-scheme" content="light dark">
+  <title>SubConverter-Extended · 订阅链接</title>
+  <link rel="icon" type="image/svg+xml" href="/version/favicon-dark.svg">
+  <link rel="icon" type="image/svg+xml" href="/version/favicon-light.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="/version/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7fb;
+      --surface: #fff;
+      --surface-soft: #f8fafc;
+      --line: #d7e0eb;
+      --line-strong: #bdcbdc;
+      --ink: #172334;
+      --muted: #506176;
+      --quiet: #63758b;
+      --accent: #1d5fd2;
+      --accent-hover: #174fae;
+      --accent-soft: #e9f1ff;
+      --focus: #75a8ff;
+      --success: #08794d;
+      --danger: #b42318;
+      --field: #fff;
+      --selection: #cfe1ff;
+      --shadow: 0 7px 22px rgba(28, 48, 77, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: #0c121c;
+        --surface: #131d2a;
+        --surface-soft: #101925;
+        --line: #2a394a;
+        --line-strong: #405268;
+        --ink: #ecf2f9;
+        --muted: #c0cedd;
+        --quiet: #9eafc2;
+        --accent: #78adff;
+        --accent-hover: #a1c4ff;
+        --accent-soft: #1a2d48;
+        --focus: #82b4ff;
+        --success: #63d5a3;
+        --danger: #ff938d;
+        --field: #101925;
+        --selection: #254774;
+        --shadow: 0 10px 28px rgba(0, 0, 0, .25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; scrollbar-color: var(--line-strong) var(--page); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--selection); color: var(--ink); }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--focus) 55%, transparent);
+      outline-offset: 2px;
+    }
+    .shell { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 22px 0 38px; }
+    .topbar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 22px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 740; letter-spacing: -.015em; white-space: nowrap; }
+    .brand img { width: 30px; height: 30px; }
+    .nav { display: flex; align-items: center; gap: 21px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); font-size: 13px; font-weight: 590; text-decoration: none; }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
+    .nav a[aria-current="page"] { font-weight: 700; }
+    .lang-toggle { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); min-height: 36px; padding: 6px 11px; font-size: 12px; font-weight: 680; }
+    .lang-toggle:hover { border-color: var(--accent); }
+    html[lang^="zh"] [data-lang="en"], html:not([lang^="zh"]) [data-lang="zh"] { display: none !important; }
+    .intro { padding: 34px 0 26px; }
+    h1 { margin: 0; max-width: 22ch; font-size: clamp(27px, 4vw, 35px); line-height: 1.18; letter-spacing: -.035em; font-weight: 720; }
+    .intro p { max-width: 68ch; margin: 9px 0 0; color: var(--muted); }
+    .service-note { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--quiet); font-size: 12px; }
+    .service-note svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--success); }
+    .service-note strong { color: var(--muted); font-weight: 650; }
+    .composer { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    .steps { display: grid; grid-template-columns: 1.12fr 1fr 1fr; }
+    .step { min-width: 0; padding: 24px 25px 23px; }
+    .step + .step { border-left: 1px solid var(--line); }
+    .step-heading { margin: 0 0 17px; font-size: 15px; line-height: 1.35; font-weight: 700; }
+    .step-index { display: inline-grid; place-items: center; width: 23px; height: 23px; margin-right: 8px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; vertical-align: -2px; }
+    .field { margin: 0 0 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; font-weight: 690; }
+    .required { color: var(--accent); }
+    .input, .select, .textarea {
+      width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--field); color: var(--ink);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input, .select { min-height: 42px; padding: 9px 11px; }
+    .textarea { min-height: 135px; resize: vertical; padding: 10px 11px; line-height: 1.45; }
+    .input::placeholder, .textarea::placeholder { color: var(--quiet); opacity: 1; }
+    .input:hover, .select:hover, .textarea:hover { border-color: var(--accent); }
+    .helper { margin: 6px 0 0; color: var(--quiet); font-size: 12px; line-height: 1.5; }
+    .details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 13px; }
+    .details summary { width: fit-content; color: var(--accent); font-size: 12px; font-weight: 680; cursor: pointer; text-underline-offset: 3px; }
+    .details[open] summary { margin-bottom: 14px; }
+    .checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; }
+    .check { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .check input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+    .surge-version[hidden] { display: none; }
+    .output-empty { min-height: 194px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 20px 14px; border: 1px dashed var(--line-strong); border-radius: 9px; background: var(--surface-soft); color: var(--quiet); text-align: center; font-size: 12px; }
+    .output-empty svg { width: 23px; height: 23px; color: var(--line-strong); }
+    .output-empty strong { color: var(--muted); font-size: 13px; font-weight: 670; }
+    .output-ready { display: grid; gap: 12px; }
+    .output-ready[hidden] { display: none; }
+    .output-label { color: var(--muted); font-size: 12px; font-weight: 680; }
+    .output-url { display: block; width: 100%; min-height: 92px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-soft); color: var(--ink); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; resize: vertical; }
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .secondary, .primary { min-height: 40px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 12px; font-weight: 680; text-align: center; text-decoration: none; }
+    .secondary { background: var(--surface); color: var(--ink); }
+    .secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .secondary svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .output-message { min-height: 20px; margin: 0; color: var(--quiet); font-size: 12px; }
+    .output-message[data-state="success"] { color: var(--success); }
+    .output-message[data-state="error"] { color: var(--danger); }
+    .action-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 23px; border-top: 1px solid var(--line); background: var(--surface-soft); }
+    .privacy-note { margin: 0; color: var(--quiet); font-size: 12px; }
+    .primary { min-height: 42px; padding: 10px 16px; border-color: var(--accent); background: var(--accent); color: #fff; font-size: 13px; }
+    .primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .primary, .primary:hover { color: #0c121c; }
+    }
+    .primary svg { width: 16px; height: 16px; }
+    .form-error { margin: 0 22px 14px; color: var(--danger); font-size: 12px; }
+    .form-error:empty { display: none; }
+    .below { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; color: var(--quiet); font-size: 12px; }
+    .below strong { color: var(--muted); font-weight: 650; }
+    .below-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .below-links a { color: var(--muted); text-decoration: none; }
+    .below-links a:hover { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 880px) {
+      .shell { width: min(760px, calc(100% - 36px)); padding-top: 16px; }
+      .topbar { align-items: flex-start; padding-bottom: 12px; }
+      .nav { justify-content: flex-end; gap: 9px 15px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { padding: 21px 22px; }
+      .step + .step { border-left: 0; border-top: 1px solid var(--line); }
+      .output-empty { min-height: 126px; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: calc(100% - 28px); padding-top: 9px; }
+      .topbar { align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 10px; }
+      .brand { font-size: 14px; }
+      .brand img { width: 26px; height: 26px; }
+      .nav { width: 100%; justify-content: flex-start; gap: 8px 14px; }
+      .nav a { font-size: 12px; }
+      .lang-toggle { margin-left: auto; min-height: 32px; }
+      .intro { padding: 25px 0 19px; }
+      h1 { font-size: 27px; }
+      .intro p { font-size: 13px; }
+      .step { padding: 19px 16px; }
+      .action-bar { align-items: stretch; flex-direction: column; padding: 14px 16px; }
+      .primary { width: 100%; }
+      .form-error { margin: 0 16px 13px; }
+      .below { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .below-links { gap: 9px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="SubConverter-Extended">
+        <img src="/version/favicon-dark.svg" alt="" width="30" height="30">
+        <span>SubConverter-Extended</span>
+      </a>
+      <nav class="nav" aria-label="服务导航" data-aria-label-zh="服务导航" data-aria-label-en="Service navigation">
+        <a href="#overview" data-lang="zh" aria-current="page">控制台</a><a href="#overview" data-lang="en" aria-current="page">Console</a>
+        <a href="#composer" data-lang="zh">生成订阅链接</a><a href="#composer" data-lang="en">Create link</a>
+        <a href="/inspect" data-lang="zh">配置检查</a><a href="/inspect" data-lang="en">Inspect</a>
+        <a href="/version" data-lang="zh">版本信息</a><a href="/version" data-lang="en">Version</a>
+        <!-- SCE_DASHBOARD_LINK -->
+        <button class="lang-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </nav>
+    </header>
+
+    <section class="intro" id="overview" aria-labelledby="page-title">
+      <h1 id="page-title"><span data-lang="zh">生成订阅链接</span><span data-lang="en">Create a subscription link</span></h1>
+      <p data-lang="zh">选择客户端格式并填写订阅来源，生成由当前服务处理、可直接导入的转换地址。</p>
+      <p data-lang="en">Choose a client format and add subscription sources to create an importable link served by this instance.</p>
+      <div class="service-note">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.4 6.5-6 8.3-3.6-1.8-6-4.6-6-8.3V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-lang="zh"><strong>在你的服务中生成</strong>　转换和导入链接使用同一个 SubConverter-Extended 实例。</span>
+        <span data-lang="en"><strong>Generated by your service</strong>　Conversion and import links use this SubConverter-Extended instance.</span>
+      </div>
+    </section>
+
+    <form class="composer" id="link-form" novalidate>
+      <div class="steps" id="composer">
+        <section class="step" aria-labelledby="source-heading">
+          <h2 class="step-heading" id="source-heading"><span class="step-index" aria-hidden="true">1</span><span data-lang="zh">订阅来源</span><span data-lang="en">Subscription sources</span></h2>
+          <div class="field">
+            <label class="field-label" for="source"><span data-lang="zh">来源 URL</span><span data-lang="en">Source URL</span> <span class="required" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="source" name="source" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" required aria-describedby="source-help" placeholder="https://example.com/subscribe?token=..." data-placeholder-zh="粘贴一个或多个订阅地址" data-placeholder-en="Paste one or more subscription URLs"></textarea>
+            <p class="helper" id="source-help"><span data-lang="zh">多个来源使用 | 分隔。来源内容不会保存在浏览器中。</span><span data-lang="en">Separate multiple sources with |. Sources are not stored in the browser.</span></p>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="target-heading">
+          <h2 class="step-heading" id="target-heading"><span class="step-index" aria-hidden="true">2</span><span data-lang="zh">目标与选项</span><span data-lang="en">Target &amp; options</span></h2>
+          <div class="field">
+            <label class="field-label" for="target"><span data-lang="zh">客户端格式</span><span data-lang="en">Client format</span> <span class="required" aria-hidden="true">*</span></label>
+            <select class="select" id="target" name="target" required>
+              <option value="" data-label-zh="选择目标格式" data-label-en="Choose a target format">选择目标格式</option>
+              <optgroup label="Mihomo" data-label-zh="Mihomo" data-label-en="Mihomo">
+                <option value="clash">Clash / Mihomo</option><option value="clashr">ClashR</option>
+              </optgroup>
+              <optgroup label="客户端格式" data-label-zh="客户端格式" data-label-en="Client formats">
+                <option value="surge">Surge</option><option value="quan">Quantumult</option><option value="quanx">Quantumult X</option><option value="loon">Loon</option><option value="surfboard">Surfboard</option><option value="stash">Stash</option><option value="mellow">Mellow</option><option value="singbox">Sing-box</option>
+              </optgroup>
+              <optgroup label="订阅格式" data-label-zh="订阅格式" data-label-en="Subscription formats">
+                <option value="ss">Shadowsocks</option><option value="ssd">SSD</option><option value="ssr">ShadowsocksR</option><option value="sssub">SS subscription</option><option value="v2ray">V2Ray</option><option value="v2rayn">v2rayN</option><option value="v2rayng">v2rayNG</option><option value="shadowrocket">Shadowrocket</option><option value="trojan">Trojan</option><option value="vless">VLESS</option><option value="hysteria2">Hysteria 2</option><option value="mixed">Mixed subscription</option>
+              </optgroup>
+            </select>
+            <p class="helper"><span data-lang="zh">沿用服务端现有目标格式和转换行为。</span><span data-lang="en">Uses the existing target formats and conversion behavior on this service.</span></p>
+          </div>
+          <div class="field surge-version" id="surge-version" hidden>
+            <label class="field-label" for="version"><span data-lang="zh">Surge 兼容版本</span><span data-lang="en">Surge target version</span></label>
+            <input class="input" id="version" name="ver" inputmode="numeric" placeholder="3" value="3" autocomplete="off">
+          </div>
+          <details class="details">
+            <summary><span data-lang="zh">可选转换参数</span><span data-lang="en">Optional conversion settings</span></summary>
+            <div class="field">
+              <label class="field-label" for="include"><span data-lang="zh">包含节点（正则）</span><span data-lang="en">Include nodes (regex)</span></label>
+              <input class="input" id="include" name="include" autocomplete="off" data-placeholder-zh="例如：香港|日本" data-placeholder-en="e.g. Hong Kong|Japan">
+            </div>
+            <div class="field">
+              <label class="field-label" for="exclude"><span data-lang="zh">排除节点（正则）</span><span data-lang="en">Exclude nodes (regex)</span></label>
+              <input class="input" id="exclude" name="exclude" autocomplete="off" data-placeholder-zh="输入要排除的节点匹配规则" data-placeholder-en="Pattern for nodes to exclude">
+            </div>
+            <div class="field">
+              <label class="field-label" for="rename"><span data-lang="zh">节点重命名规则</span><span data-lang="en">Node rename rules</span></label>
+              <input class="input" id="rename" name="rename" autocomplete="off" data-placeholder-zh="匹配规则@替换文本" data-placeholder-en="Pattern@Replacement">
+              <p class="helper"><span data-lang="zh">多条规则用反引号 ` 分隔。</span><span data-lang="en">Separate multiple rules with a backtick `.</span></p>
+            </div>
+            <div class="checkboxes">
+              <label class="check"><input type="checkbox" name="emoji" value="true"><span data-lang="zh">添加 Emoji</span><span data-lang="en">Emoji</span></label>
+              <label class="check"><input type="checkbox" name="udp" value="true"><span>UDP</span></label>
+              <label class="check"><input type="checkbox" name="tfo" value="true"><span>TFO</span></label>
+              <label class="check"><input type="checkbox" name="sort" value="true"><span data-lang="zh">节点排序</span><span data-lang="en">Sort nodes</span></label>
+              <label class="check"><input type="checkbox" name="scv" value="true"><span data-lang="zh">跳过证书验证</span><span data-lang="en">Skip certificate verification</span></label>
+              <label class="check"><input type="checkbox" name="tls13" value="true"><span>TLS 1.3</span></label>
+            </div>
+          </details>
+        </section>
+
+        <section class="step" aria-labelledby="result-heading">
+          <h2 class="step-heading" id="result-heading"><span class="step-index" aria-hidden="true">3</span><span data-lang="zh">生成订阅链接</span><span data-lang="en">Create your link</span></h2>
+          <div class="output-empty" id="output-empty">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4M8 16l-1.1 1.1a4.1 4.1 0 0 1-5.8-5.8l4-4a4.1 4.1 0 0 1 5.8 0m5-1.3 1.1-1.1a4.1 4.1 0 0 1 5.8 5.8l-4 4a4.1 4.1 0 0 1-5.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <strong><span data-lang="zh">链接会显示在这里</span><span data-lang="en">Your link will appear here</span></strong>
+            <span data-lang="zh">填写来源和目标后生成同源地址。</span><span data-lang="en">Add a source and target to create a same-origin link.</span>
+          </div>
+          <div class="output-ready" id="output-ready" hidden>
+            <label class="output-label" for="generated-url"><span data-lang="zh">同源转换地址</span><span data-lang="en">Same-origin conversion URL</span></label>
+            <textarea class="output-url" id="generated-url" rows="4" readonly spellcheck="false" aria-live="polite"></textarea>
+            <div class="result-actions">
+              <button class="secondary" id="copy-link" type="button">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.5"/></svg><span data-lang="zh">复制链接</span><span data-lang="en">Copy link</span>
+              </button>
+              <a class="secondary" id="open-link" href="/sub" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-lang="zh">打开链接</span><span data-lang="en">Open link</span>
+              </a>
+            </div>
+            <p class="output-message" id="output-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+      <div class="action-bar">
+        <p class="privacy-note"><span data-lang="zh">来源只用于本页生成链接，不会写入浏览器存储。</span><span data-lang="en">Sources are used to build this link and are not written to browser storage.</span></p>
+        <button class="primary" type="submit">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="zh">生成链接</span><span data-lang="en">Generate link</span>
+        </button>
+      </div>
+      <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
+    </form>
+
+    <footer class="below">
+      <span data-lang="zh">转换由当前 <strong>SubConverter-Extended</strong> 服务处理。</span><span data-lang="en">Conversions are handled by this <strong>SubConverter-Extended</strong> service.</span>
+      <nav class="below-links" aria-label="服务页面" data-aria-label-zh="服务页面" data-aria-label-en="Service pages">
+        <a href="/inspect"><span data-lang="zh">配置检查</span><span data-lang="en">Inspect</span></a>
+        <a href="/version"><span data-lang="zh">版本信息</span><span data-lang="en">Version</span></a>
+        <!-- SCE_DASHBOARD_FOOTER_LINK -->
+      </nav>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      var storageKey = "sce-console-lang";
+      var language = "zh-CN";
+      try {
+        var savedLanguage = window.localStorage.getItem(storageKey);
+        if (savedLanguage === "en" || savedLanguage === "zh-CN") language = savedLanguage;
+      } catch (_) { /* Language preference is optional when storage is unavailable. */ }
+
+      var root = document.documentElement;
+      var languageButton = document.getElementById("language-toggle");
+      var source = document.getElementById("source");
+      var target = document.getElementById("target");
+      var versionField = document.getElementById("surge-version");
+      var form = document.getElementById("link-form");
+      var formError = document.getElementById("form-error");
+      var emptyOutput = document.getElementById("output-empty");
+      var readyOutput = document.getElementById("output-ready");
+      var generatedUrl = document.getElementById("generated-url");
+      var openLink = document.getElementById("open-link");
+      var copyButton = document.getElementById("copy-link");
+      var outputMessage = document.getElementById("output-message");
+      function setLanguage(nextLanguage, persist) {
+        language = nextLanguage === "en" ? "en" : "zh-CN";
+        root.lang = language;
+        languageButton.textContent = language === "zh-CN" ? "EN" : "中文";
+        languageButton.setAttribute("aria-label", language === "zh-CN" ? "Switch language to English" : "切换为中文");
+        document.title = language === "zh-CN" ? "SubConverter-Extended · 订阅链接" : "SubConverter-Extended · Subscription Link";
+        document.querySelectorAll("[data-placeholder-zh]").forEach(function (element) {
+          element.placeholder = language === "zh-CN" ? element.dataset.placeholderZh : element.dataset.placeholderEn;
+        });
+        document.querySelectorAll("[data-label-zh][data-label-en]").forEach(function (element) {
+          var label = language === "zh-CN" ? element.dataset.labelZh : element.dataset.labelEn;
+          if (element.tagName === "OPTGROUP") element.label = label;
+          else element.textContent = label;
+        });
+        document.querySelectorAll("[data-aria-label-zh][data-aria-label-en]").forEach(function (element) {
+          element.setAttribute("aria-label", language === "zh-CN" ? element.dataset.ariaLabelZh : element.dataset.ariaLabelEn);
+        });
+        if (persist) {
+          try { window.localStorage.setItem(storageKey, language); } catch (_) { /* Continue without persistence. */ }
+        }
+      }
+      setLanguage(language, false);
+      languageButton.addEventListener("click", function () {
+        setLanguage(language === "zh-CN" ? "en" : "zh-CN", true);
+      });
+
+      function announce(message, state) {
+        outputMessage.textContent = message;
+        outputMessage.dataset.state = state || "";
+      }
+      function resetResult() {
+        if (readyOutput.hidden) return;
+        readyOutput.hidden = true;
+        emptyOutput.hidden = false;
+        generatedUrl.value = "";
+        openLink.href = "/sub";
+        announce("", "");
+        copyButton.disabled = false;
+      }
+      function updateTargetOptions() {
+        versionField.hidden = target.value !== "surge";
+      }
+      target.addEventListener("change", updateTargetOptions);
+      updateTargetOptions();
+      form.querySelectorAll("input, textarea, select").forEach(function (control) {
+        function handleEdit() {
+          formError.textContent = "";
+          resetResult();
+        }
+        control.addEventListener("input", handleEdit);
+        control.addEventListener("change", handleEdit);
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        formError.textContent = "";
+        var sourceValue = source.value.trim();
+        if (!sourceValue) {
+          formError.textContent = language === "zh-CN" ? "请先填写订阅来源。" : "Enter a subscription source first.";
+          source.focus();
+          return;
+        }
+        if (!target.value) {
+          formError.textContent = language === "zh-CN" ? "请选择目标客户端格式。" : "Choose a client target format.";
+          target.focus();
+          return;
+        }
+
+        var output = new URL("/sub", window.location.origin);
+        output.searchParams.set("target", target.value);
+        output.searchParams.set("url", sourceValue);
+        var sourceCount = sourceValue.split("|").filter(function (source) {
+          return source.trim() !== "";
+        }).length;
+        if (sourceCount > 1 && (target.value === "clash" || target.value === "clashr")) {
+          output.searchParams.set("list", "true");
+        }
+        ["include", "exclude", "rename"].forEach(function (name) {
+          var value = form.elements.namedItem(name).value.trim();
+          if (value) output.searchParams.set(name, value);
+        });
+        ["emoji", "udp", "tfo", "sort", "scv", "tls13"].forEach(function (name) {
+          if (form.elements.namedItem(name).checked) output.searchParams.set(name, "true");
+        });
+        if (target.value === "surge") {
+          var version = form.elements.namedItem("ver").value.trim();
+          if (version) output.searchParams.set("ver", version);
+        }
+
+        generatedUrl.value = output.href;
+        openLink.href = output.href;
+        emptyOutput.hidden = true;
+        readyOutput.hidden = false;
+        announce(language === "zh-CN" ? "链接已生成。" : "Link ready.", "success");
+      });
+
+      copyButton.addEventListener("click", async function () {
+        var copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(generatedUrl.value);
+            copied = true;
+          } else {
+            generatedUrl.focus();
+            generatedUrl.select();
+            copied = document.execCommand("copy");
+          }
+        } catch (_) { copied = false; }
+        announce(copied
+          ? (language === "zh-CN" ? "已复制到剪贴板。" : "Copied to clipboard.")
+          : (language === "zh-CN" ? "自动复制未完成，请选中地址后复制。" : "Copy was unavailable. Select the address and copy it."), copied ? "success" : "error");
+        if (!copied) generatedUrl.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
