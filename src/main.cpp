@@ -385,6 +385,8 @@ int main(int argc, char *argv[]) {
                             version_page::page);
   webServer.append_response("GET", "/inspect", "text/html; charset=utf-8",
                             inspect_page::page);
+  webServer.append_response("GET", "/", "text/html; charset=utf-8",
+                            console_page::page);
   webServer.append_response("GET", "/console", "text/html; charset=utf-8",
                             console_page::redirectToSlash);
   webServer.append_response("GET", "/console/", "text/html; charset=utf-8",

@@ -3799,6 +3799,7 @@ struct ParsedSubRequest {
   tribool tfo;
   tribool udp;
   tribool generate_node_list;
+  tribool expand_nodes;
   tribool sort;
   tribool use_sort_script;
   tribool generate_clash_script;
@@ -3935,6 +3936,22 @@ static std::string parseSubRequestArguments(Request &request,
   parsed.tfo = getUrlArg(argument, "tfo");
   parsed.udp = getUrlArg(argument, "udp");
   parsed.generate_node_list = getUrlArg(argument, "list");
+  parsed.expand_nodes = getUrlArg(argument, "expand_nodes");
+  if (parsed.expand_nodes.get(false)) {
+    if (parsed.target != "clash") {
+      response.status_code = 400;
+      return "Invalid request: expand_nodes is supported only for "
+             "target=clash.\n"
+             "无效请求：expand_nodes 仅支持 target=clash 的 Clash/Mihomo "
+             "完整配置。";
+    }
+    if (parsed.generate_node_list.get(false)) {
+      response.status_code = 400;
+      return "Invalid request: expand_nodes and list are mutually "
+             "exclusive output modes.\n"
+             "无效请求：expand_nodes 与 list 是互斥的输出模式。";
+    }
+  }
   parsed.sort = getUrlArg(argument, "sort");
   parsed.use_sort_script = getUrlArg(argument, "sort_script");
   parsed.generate_clash_script = getUrlArg(argument, "script");
@@ -5338,9 +5355,9 @@ static SubStageResponse processSubscriptionNodes(
   RemoteSubscriptionMode remote_mode =
       parsed.target_descriptor->remote_subscription_mode;
   std::string remote_reason = "target-default";
-  if (ext.nodelist) {
+  if (ext.nodelist || parsed.expand_nodes.get(false)) {
     remote_mode = RemoteSubscriptionMode::ServerSideParse;
-    remote_reason = "list-mode";
+    remote_reason = ext.nodelist ? "list-mode" : "expand-nodes";
   } else if (remote_mode == RemoteSubscriptionMode::QuanXServerRemote) {
     remote_reason = quanxRemoteCapabilityReason(parsed, policy, settings);
     if (remote_reason != "native-capable")

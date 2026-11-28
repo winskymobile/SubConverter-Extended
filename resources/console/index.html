@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="color-scheme" content="light dark">
-  <title>SubConverter-Extended · 订阅链接</title>
+  <title>SubConverter-Extended</title>
   <link rel="icon" type="image/svg+xml" href="/version/favicon-dark.svg">
   <link rel="icon" type="image/svg+xml" href="/version/favicon-light.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="/version/favicon-dark.svg" media="(prefers-color-scheme: dark)">
@@ -31,7 +31,7 @@
       --shadow: 0 7px 22px rgba(28, 48, 77, .08);
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme]) {
         color-scheme: dark;
         --page: #0c121c;
         --surface: #131d2a;
@@ -51,6 +51,22 @@
         --selection: #254774;
         --shadow: 0 10px 28px rgba(0, 0, 0, .25);
       }
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #f4f7fb; --surface: #fff; --surface-soft: #f8fafc; --line: #d7e0eb;
+      --line-strong: #bdcbdc; --ink: #172334; --muted: #506176; --quiet: #63758b;
+      --accent: #1d5fd2; --accent-hover: #174fae; --accent-soft: #e9f1ff; --focus: #75a8ff;
+      --success: #08794d; --danger: #b42318; --field: #fff; --selection: #cfe1ff;
+      --shadow: 0 7px 22px rgba(28, 48, 77, .08);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0c121c; --surface: #131d2a; --surface-soft: #101925; --line: #2a394a;
+      --line-strong: #405268; --ink: #ecf2f9; --muted: #c0cedd; --quiet: #9eafc2;
+      --accent: #78adff; --accent-hover: #a1c4ff; --accent-soft: #1a2d48; --focus: #82b4ff;
+      --success: #63d5a3; --danger: #ff938d; --field: #101925; --selection: #254774;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .25);
     }
     * { box-sizing: border-box; }
     html { min-height: 100%; scroll-behavior: smooth; scrollbar-color: var(--line-strong) var(--page); }
@@ -81,13 +97,9 @@
     .nav a[aria-current="page"] { font-weight: 700; }
     .lang-toggle { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); min-height: 36px; padding: 6px 11px; font-size: 12px; font-weight: 680; }
     .lang-toggle:hover { border-color: var(--accent); }
+    .nav-action { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); min-height: 36px; padding: 6px 11px; font-size: 12px; font-weight: 680; }
+    .nav-action:hover { border-color: var(--accent); color: var(--accent); }
     html[lang^="zh"] [data-lang="en"], html:not([lang^="zh"]) [data-lang="zh"] { display: none !important; }
-    .intro { padding: 34px 0 26px; }
-    h1 { margin: 0; max-width: 22ch; font-size: clamp(27px, 4vw, 35px); line-height: 1.18; letter-spacing: -.035em; font-weight: 720; }
-    .intro p { max-width: 68ch; margin: 9px 0 0; color: var(--muted); }
-    .service-note { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--quiet); font-size: 12px; }
-    .service-note svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--success); }
-    .service-note strong { color: var(--muted); font-weight: 650; }
     .composer { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
     .steps { display: grid; grid-template-columns: 1.12fr 1fr 1fr; }
     .step { min-width: 0; padding: 24px 25px 23px; }
@@ -103,6 +115,14 @@
       transition: border-color .15s ease, box-shadow .15s ease;
     }
     .input, .select { min-height: 42px; padding: 9px 11px; }
+    .select {
+      appearance: none;
+      padding-right: 40px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
     .textarea { min-height: 135px; resize: vertical; padding: 10px 11px; line-height: 1.45; }
     .input::placeholder, .textarea::placeholder { color: var(--quiet); opacity: 1; }
     .input:hover, .select:hover, .textarea:hover { border-color: var(--accent); }
@@ -110,10 +130,15 @@
     .details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 13px; }
     .details summary { width: fit-content; color: var(--accent); font-size: 12px; font-weight: 680; cursor: pointer; text-underline-offset: 3px; }
     .details[open] summary { margin-bottom: 14px; }
+    .more-options { margin-top: 8px; }
+    .more-options summary { width: fit-content; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 7px; color: var(--muted); font-size: 12px; font-weight: 650; cursor: pointer; }
+    .more-options[open] summary { margin-bottom: 9px; }
+    .custom-input { margin-top: 7px; }
+    .custom-input[hidden] { display: none; }
+    .node-list-check { margin-top: 2px; }
     .checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; }
     .check { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; color: var(--muted); font-size: 12px; cursor: pointer; }
     .check input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
-    .surge-version[hidden] { display: none; }
     .output-empty { min-height: 194px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 20px 14px; border: 1px dashed var(--line-strong); border-radius: 9px; background: var(--surface-soft); color: var(--quiet); text-align: center; font-size: 12px; }
     .output-empty svg { width: 23px; height: 23px; color: var(--line-strong); }
     .output-empty strong { color: var(--muted); font-size: 13px; font-weight: 670; }
@@ -139,11 +164,25 @@
     .primary svg { width: 16px; height: 16px; }
     .form-error { margin: 0 22px 14px; color: var(--danger); font-size: 12px; }
     .form-error:empty { display: none; }
-    .below { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; color: var(--quiet); font-size: 12px; }
-    .below strong { color: var(--muted); font-weight: 650; }
-    .below-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .below-links a { color: var(--muted); text-decoration: none; }
-    .below-links a:hover { color: var(--accent); text-decoration: underline; }
+    .advanced-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .advanced-grid .field { min-width: 0; }
+    .advanced-grid .field.full { grid-column: 1 / -1; }
+    .switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 6px 0 15px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .button-row > * { flex: 1 1 145px; }
+    .modal { width: min(720px, calc(100% - 28px)); max-height: min(84vh, 900px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+    .modal::backdrop { background: rgba(12,18,28,.58); backdrop-filter: blur(2px); }
+    .modal[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+    .modal-head, .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 16px; }
+    .modal-body { overflow: auto; padding: 18px; }
+    .modal-foot { justify-content: flex-end; border-top: 1px solid var(--line); border-bottom: 0; }
+    .modal-textarea { min-height: 220px; }
+    .tab-list { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .tab-button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 9px 10px; font-size: 12px; }
+    .tab-button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .tab-panel[hidden] { display: none; }
+    .output-message[data-state="busy"] { color: var(--accent); }
     @media (max-width: 880px) {
       .shell { width: min(760px, calc(100% - 36px)); padding-top: 16px; }
       .topbar { align-items: flex-start; padding-bottom: 12px; }
@@ -161,15 +200,12 @@
       .nav { width: 100%; justify-content: flex-start; gap: 8px 14px; }
       .nav a { font-size: 12px; }
       .lang-toggle { margin-left: auto; min-height: 32px; }
-      .intro { padding: 25px 0 19px; }
-      h1 { font-size: 27px; }
-      .intro p { font-size: 13px; }
       .step { padding: 19px 16px; }
+      .advanced-grid, .switch-grid { grid-template-columns: 1fr; }
+      .advanced-grid .field.full { grid-column: auto; }
       .action-bar { align-items: stretch; flex-direction: column; padding: 14px 16px; }
       .primary { width: 100%; }
       .form-error { margin: 0 16px 13px; }
-      .below { align-items: flex-start; flex-direction: column; gap: 9px; }
-      .below-links { gap: 9px 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -179,88 +215,76 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="#overview" aria-label="SubConverter-Extended">
+      <a class="brand" href="/" aria-label="SubConverter-Extended">
         <img src="/version/favicon-dark.svg" alt="" width="30" height="30">
         <span>SubConverter-Extended</span>
       </a>
-      <nav class="nav" aria-label="服务导航" data-aria-label-zh="服务导航" data-aria-label-en="Service navigation">
-        <a href="#overview" data-lang="zh" aria-current="page">控制台</a><a href="#overview" data-lang="en" aria-current="page">Console</a>
-        <a href="#composer" data-lang="zh">生成订阅链接</a><a href="#composer" data-lang="en">Create link</a>
-        <a href="/inspect" data-lang="zh">配置检查</a><a href="/inspect" data-lang="en">Inspect</a>
-        <a href="/version" data-lang="zh">版本信息</a><a href="/version" data-lang="en">Version</a>
-        <!-- SCE_DASHBOARD_LINK -->
+      <nav class="nav" aria-label="界面偏好" data-aria-label-zh="界面偏好" data-aria-label-en="Interface preferences">
+        <button class="nav-action" id="theme-toggle" type="button" aria-label="切换主题" data-aria-label-zh="切换主题" data-aria-label-en="Toggle theme">切换主题</button>
         <button class="lang-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
       </nav>
     </header>
-
-    <section class="intro" id="overview" aria-labelledby="page-title">
-      <h1 id="page-title"><span data-lang="zh">生成订阅链接</span><span data-lang="en">Create a subscription link</span></h1>
-      <p data-lang="zh">选择客户端格式并填写订阅来源，生成由当前服务处理、可直接导入的转换地址。</p>
-      <p data-lang="en">Choose a client format and add subscription sources to create an importable link served by this instance.</p>
-      <div class="service-note">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 3.7-2.4 6.5-6 8.3-3.6-1.8-6-4.6-6-8.3V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-lang="zh"><strong>在你的服务中生成</strong>　转换和导入链接使用同一个 SubConverter-Extended 实例。</span>
-        <span data-lang="en"><strong>Generated by your service</strong>　Conversion and import links use this SubConverter-Extended instance.</span>
-      </div>
-    </section>
 
     <form class="composer" id="link-form" novalidate>
       <div class="steps" id="composer">
         <section class="step" aria-labelledby="source-heading">
           <h2 class="step-heading" id="source-heading"><span class="step-index" aria-hidden="true">1</span><span data-lang="zh">订阅来源</span><span data-lang="en">Subscription sources</span></h2>
           <div class="field">
-            <label class="field-label" for="source"><span data-lang="zh">来源 URL</span><span data-lang="en">Source URL</span> <span class="required" aria-hidden="true">*</span></label>
-            <textarea class="textarea" id="source" name="source" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" required aria-describedby="source-help" placeholder="https://example.com/subscribe?token=..." data-placeholder-zh="粘贴一个或多个订阅地址" data-placeholder-en="Paste one or more subscription URLs"></textarea>
-            <p class="helper" id="source-help"><span data-lang="zh">多个来源使用 | 分隔。来源内容不会保存在浏览器中。</span><span data-lang="en">Separate multiple sources with |. Sources are not stored in the browser.</span></p>
+            <label class="field-label" for="source"><span data-lang="zh">订阅链接:</span><span data-lang="en">Subscription links:</span> <span class="required" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="source" name="source" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" required aria-describedby="source-help" placeholder="支持各种订阅链接或单节点链接，多个链接每行一个或用 | 分隔" data-placeholder-zh="支持各种订阅链接或单节点链接，多个链接每行一个或用 | 分隔" data-placeholder-en="Paste subscription URLs or node links; separate links by line or |"></textarea>
+            <p class="helper" id="source-help"><span data-lang="zh">支持各种订阅链接或单节点链接；多个链接每行一个或用 | 分隔。内容仅保留在当前页面。</span><span data-lang="en">Supports subscription URLs or node links; separate links by line or |. Values stay in this page.</span></p>
           </div>
         </section>
 
         <section class="step" aria-labelledby="target-heading">
           <h2 class="step-heading" id="target-heading"><span class="step-index" aria-hidden="true">2</span><span data-lang="zh">目标与选项</span><span data-lang="en">Target &amp; options</span></h2>
           <div class="field">
-            <label class="field-label" for="target"><span data-lang="zh">客户端格式</span><span data-lang="en">Client format</span> <span class="required" aria-hidden="true">*</span></label>
-            <select class="select" id="target" name="target" required>
-              <option value="" data-label-zh="选择目标格式" data-label-en="Choose a target format">选择目标格式</option>
-              <optgroup label="Mihomo" data-label-zh="Mihomo" data-label-en="Mihomo">
-                <option value="clash">Clash / Mihomo</option><option value="clashr">ClashR</option>
-              </optgroup>
-              <optgroup label="客户端格式" data-label-zh="客户端格式" data-label-en="Client formats">
-                <option value="surge">Surge</option><option value="quan">Quantumult</option><option value="quanx">Quantumult X</option><option value="loon">Loon</option><option value="surfboard">Surfboard</option><option value="stash">Stash</option><option value="mellow">Mellow</option><option value="singbox">Sing-box</option>
-              </optgroup>
-              <optgroup label="订阅格式" data-label-zh="订阅格式" data-label-en="Subscription formats">
-                <option value="ss">Shadowsocks</option><option value="ssd">SSD</option><option value="ssr">ShadowsocksR</option><option value="sssub">SS subscription</option><option value="v2ray">V2Ray</option><option value="v2rayn">v2rayN</option><option value="v2rayng">v2rayNG</option><option value="shadowrocket">Shadowrocket</option><option value="trojan">Trojan</option><option value="vless">VLESS</option><option value="hysteria2">Hysteria 2</option><option value="mixed">Mixed subscription</option>
-              </optgroup>
-            </select>
-            <p class="helper"><span data-lang="zh">沿用服务端现有目标格式和转换行为。</span><span data-lang="en">Uses the existing target formats and conversion behavior on this service.</span></p>
+            <label class="field-label" for="target">生成类型: <span class="required" aria-hidden="true">*</span></label>
+            <select class="select" id="target" name="target" required></select>
           </div>
-          <div class="field surge-version" id="surge-version" hidden>
-            <label class="field-label" for="version"><span data-lang="zh">Surge 兼容版本</span><span data-lang="en">Surge target version</span></label>
-            <input class="input" id="version" name="ver" inputmode="numeric" placeholder="3" value="3" autocomplete="off">
+          <div class="field">
+            <label class="field-label" for="remote-config">远程配置:</label>
+            <select class="select" id="remote-config" name="config"></select>
+            <input class="input custom-input" id="remote-config-custom" type="url" inputmode="url" spellcheck="false" autocomplete="off" hidden placeholder="输入自定义远程配置 URL">
           </div>
-          <details class="details">
-            <summary><span data-lang="zh">可选转换参数</span><span data-lang="en">Optional conversion settings</span></summary>
-            <div class="field">
-              <label class="field-label" for="include"><span data-lang="zh">包含节点（正则）</span><span data-lang="en">Include nodes (regex)</span></label>
-              <input class="input" id="include" name="include" autocomplete="off" data-placeholder-zh="例如：香港|日本" data-placeholder-en="e.g. Hong Kong|Japan">
+          <details class="details" id="advanced-options">
+            <summary>高级功能: 点击显示/隐藏</summary>
+            <div class="advanced-grid">
+              <div class="field full"><label class="field-label" for="diyua">自定义UA:</label><input class="input" id="diyua" name="diyua" placeholder="设置后端获取订阅链接时所用的自定义User-Agent" autocomplete="off"></div>
+              <div class="field"><label class="field-label" for="include">包含节点:</label><input class="input" id="include" name="include" placeholder="要保留的节点，支持正则" autocomplete="off"></div>
+              <div class="field"><label class="field-label" for="exclude">排除节点:</label><input class="input" id="exclude" name="exclude" placeholder="要排除的节点，支持正则" autocomplete="off"></div>
+              <div class="field full"><label class="field-label" for="rename">节点命名:</label><input class="input" id="rename" name="rename" placeholder="举例：`a@b``1@2`，|符可用\\转义" autocomplete="off"></div>
+              <div class="field"><label class="field-label" for="dev-id">远程设备:</label><input class="input" id="dev-id" name="dev_id" placeholder="用于设置QuantumultX的远程设备ID" autocomplete="off"></div>
+              <div class="field"><label class="field-label" for="interval">更新间隔:</label><input class="input" id="interval" name="interval" inputmode="numeric" placeholder="用于设置托管配置更新间隔，单位为天" autocomplete="off"></div>
+              <div class="field full"><label class="field-label" for="filename">订阅命名:</label><input class="input" id="filename" name="filename" placeholder="返回的订阅文件名，可以在支持文件名的客户端中显示出来" autocomplete="off"></div>
             </div>
-            <div class="field">
-              <label class="field-label" for="exclude"><span data-lang="zh">排除节点（正则）</span><span data-lang="en">Exclude nodes (regex)</span></label>
-              <input class="input" id="exclude" name="exclude" autocomplete="off" data-placeholder-zh="输入要排除的节点匹配规则" data-placeholder-en="Pattern for nodes to exclude">
-            </div>
-            <div class="field">
-              <label class="field-label" for="rename"><span data-lang="zh">节点重命名规则</span><span data-lang="en">Node rename rules</span></label>
-              <input class="input" id="rename" name="rename" autocomplete="off" data-placeholder-zh="匹配规则@替换文本" data-placeholder-en="Pattern@Replacement">
-              <p class="helper"><span data-lang="zh">多条规则用反引号 ` 分隔。</span><span data-lang="en">Separate multiple rules with a backtick `.</span></p>
-            </div>
-            <div class="checkboxes">
-              <label class="check"><input type="checkbox" name="emoji" value="true"><span data-lang="zh">添加 Emoji</span><span data-lang="en">Emoji</span></label>
-              <label class="check"><input type="checkbox" name="udp" value="true"><span>UDP</span></label>
-              <label class="check"><input type="checkbox" name="tfo" value="true"><span>TFO</span></label>
-              <label class="check"><input type="checkbox" name="sort" value="true"><span data-lang="zh">节点排序</span><span data-lang="en">Sort nodes</span></label>
-              <label class="check"><input type="checkbox" name="scv" value="true"><span data-lang="zh">跳过证书验证</span><span data-lang="en">Skip certificate verification</span></label>
-              <label class="check"><input type="checkbox" name="tls13" value="true"><span>TLS 1.3</span></label>
-            </div>
+            <label class="check node-list-check"><input type="checkbox" id="node-list" name="list"><span>仅输出节点信息</span></label>
+            <details class="more-options" id="more-options">
+              <summary>更多选项</summary>
+              <div class="switch-grid">
+                <label class="check"><input type="checkbox" id="emoji" name="emoji" checked><span>Emoji</span></label>
+                <label class="check"><input type="checkbox" id="insert" name="insert"><span>插入默认节点</span></label>
+                <label class="check"><input type="checkbox" id="udp" name="udp" checked><span>启用 UDP</span></label>
+                <label class="check"><input type="checkbox" id="xudp" name="xudp"><span>启用 XUDP</span></label>
+                <label class="check"><input type="checkbox" id="tfo" name="tfo"><span>启用 TFO</span></label>
+                <label class="check"><input type="checkbox" id="sort" name="sort"><span>基础节点排序</span></label>
+                <label class="check"><input type="checkbox" id="clash-doh" name="clash.doh"><span>Clash.DoH</span></label>
+                <label class="check"><input type="checkbox" id="diydns" name="diydns" checked><span>开启私有化DNS</span></label>
+                <label class="check"><input type="checkbox" id="surge-doh" name="surge.doh"><span>Surge.DoH</span></label>
+                <label class="check"><input type="checkbox" id="tls13" name="tls13"><span>开启TLS_1.3</span></label>
+                <label class="check"><input type="checkbox" id="expand" name="expand" checked><span>展开规则全文</span></label>
+                <label class="check"><input type="checkbox" id="new-name" name="new_name" checked><span>Clash新字段名</span></label>
+                <label class="check"><input type="checkbox" id="scv" name="scv" checked><span>跳过证书验证</span></label>
+                <label class="check"><input type="checkbox" id="fdn" name="fdn"><span>过滤不支持节点</span></label>
+                <label class="check"><input type="checkbox" id="append-type" name="append_type"><span>插入节点类型</span></label>
+                <label class="check"><input type="checkbox" id="singbox-ipv6" name="singbox.ipv6"><span>SingBox-IPV6</span></label>
+              </div>
+            </details>
           </details>
+          <div class="button-row" style="margin-top:14px">
+            <button class="secondary" id="custom-config-button" type="button">自定义配置</button>
+            <button class="secondary" id="parse-url-button" type="button">从URL解析</button>
+          </div>
         </section>
 
         <section class="step" aria-labelledby="result-heading">
@@ -268,18 +292,14 @@
           <div class="output-empty" id="output-empty">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 14.6 14.6 9.4M8 16l-1.1 1.1a4.1 4.1 0 0 1-5.8-5.8l4-4a4.1 4.1 0 0 1 5.8 0m5-1.3 1.1-1.1a4.1 4.1 0 0 1 5.8 5.8l-4 4a4.1 4.1 0 0 1-5.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             <strong><span data-lang="zh">链接会显示在这里</span><span data-lang="en">Your link will appear here</span></strong>
-            <span data-lang="zh">填写来源和目标后生成同源地址。</span><span data-lang="en">Add a source and target to create a same-origin link.</span>
+            <span data-lang="zh">填写来源和目标后生成订阅链接。</span><span data-lang="en">Add a source and target to generate a subscription link.</span>
           </div>
           <div class="output-ready" id="output-ready" hidden>
-            <label class="output-label" for="generated-url"><span data-lang="zh">同源转换地址</span><span data-lang="en">Same-origin conversion URL</span></label>
+            <label class="output-label" for="generated-url">定制订阅:</label>
             <textarea class="output-url" id="generated-url" rows="4" readonly spellcheck="false" aria-live="polite"></textarea>
             <div class="result-actions">
-              <button class="secondary" id="copy-link" type="button">
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.5"/></svg><span data-lang="zh">复制链接</span><span data-lang="en">Copy link</span>
-              </button>
-              <a class="secondary" id="open-link" href="/sub" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-lang="zh">打开链接</span><span data-lang="en">Open link</span>
-              </a>
+              <button class="secondary" id="copy-link" type="button">复制</button>
+              <a class="secondary" id="open-link" href="/sub" target="_blank" rel="noopener noreferrer">打开链接</a>
             </div>
             <p class="output-message" id="output-message" role="status" aria-live="polite"></p>
           </div>
@@ -287,159 +307,452 @@
       </div>
       <div class="action-bar">
         <p class="privacy-note"><span data-lang="zh">来源只用于本页生成链接，不会写入浏览器存储。</span><span data-lang="en">Sources are used to build this link and are not written to browser storage.</span></p>
-        <button class="primary" type="submit">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="zh">生成链接</span><span data-lang="en">Generate link</span>
+        <div class="button-row action-buttons">
+            <button class="primary" id="generate-link" type="submit">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="zh">生成订阅链接</span><span data-lang="en">Generate link</span>
         </button>
+        </div>
       </div>
       <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
     </form>
 
-    <footer class="below">
-      <span data-lang="zh">转换由当前 <strong>SubConverter-Extended</strong> 服务处理。</span><span data-lang="en">Conversions are handled by this <strong>SubConverter-Extended</strong> service.</span>
-      <nav class="below-links" aria-label="服务页面" data-aria-label-zh="服务页面" data-aria-label-en="Service pages">
-        <a href="/inspect"><span data-lang="zh">配置检查</span><span data-lang="en">Inspect</span></a>
-        <a href="/version"><span data-lang="zh">版本信息</span><span data-lang="en">Version</span></a>
-        <!-- SCE_DASHBOARD_FOOTER_LINK -->
-      </nav>
-    </footer>
+    <dialog class="modal" id="config-dialog" aria-labelledby="config-dialog-title">
+      <div class="modal-head"><h2 id="config-dialog-title">自定义配置</h2><button class="secondary" type="button" data-close-dialog="config-dialog" aria-label="关闭自定义配置">关闭</button></div>
+      <div class="modal-body">
+        <div class="tab-list" role="tablist" aria-label="配置类型">
+          <button class="tab-button" id="config-tab-remote" type="button" role="tab" aria-selected="true" aria-controls="config-panel-remote" data-config-tab="remote">远程配置上传</button>
+          <button class="tab-button" id="config-tab-sort" type="button" role="tab" aria-selected="false" aria-controls="config-panel-sort" data-config-tab="sort">JS排序节点</button>
+          <button class="tab-button" id="config-tab-filter" type="button" role="tab" aria-selected="false" aria-controls="config-panel-filter" data-config-tab="filter">JS筛选节点</button>
+        </div>
+        <section class="tab-panel" id="config-panel-remote" role="tabpanel" aria-labelledby="config-tab-remote">
+          <p class="helper"><a href="https://subconverter.oss-ap-southeast-1.aliyuncs.com/Rules/RemoteConfig/universal/urltest.ini" target="_blank" rel="noopener noreferrer">参考案例</a> · 点击确定后会将配置文本发送到 <span id="config-api-endpoint">https://subapi.v1.mk/sub.php</span>。</p>
+          <div class="field"><label class="field-label" for="upload-config">远程配置内容:</label><textarea class="textarea modal-textarea" id="upload-config" maxlength="50000" spellcheck="false"></textarea></div>
+        </section>
+        <section class="tab-panel" id="config-panel-sort" role="tabpanel" aria-labelledby="config-tab-sort" hidden>
+          <p class="helper"><a href="https://github.com/tindy2013/subconverter/blob/a24cb7c00a7e5a71ef2e6c0d64d84d91bc7a21d6/README-cn.md?plain=1#L703-L719" target="_blank" rel="noopener noreferrer">参考案例</a></p>
+          <div class="field"><label class="field-label" for="upload-script">JS排序节点:</label><textarea class="textarea modal-textarea" id="upload-script" maxlength="50000" placeholder="本功能暂停使用，如有兴趣，自行去我的GitHub参考sub-web-api项目部署！" spellcheck="false" disabled></textarea></div>
+        </section>
+        <section class="tab-panel" id="config-panel-filter" role="tabpanel" aria-labelledby="config-tab-filter" hidden>
+          <p class="helper"><a href="https://github.com/tindy2013/subconverter/blob/a24cb7c00a7e5a71ef2e6c0d64d84d91bc7a21d6/README-cn.md?plain=1#L514-L531" target="_blank" rel="noopener noreferrer">参考案例</a></p>
+          <div class="field"><label class="field-label" for="upload-filter">JS筛选节点:</label><textarea class="textarea modal-textarea" id="upload-filter" maxlength="50000" placeholder="本功能暂停使用，如有兴趣，自行去我的GitHub参考sub-web-api项目部署！" spellcheck="false" disabled></textarea></div>
+        </section>
+        <p class="form-error" id="config-error" role="alert" aria-live="assertive"></p>
+      </div>
+      <div class="modal-foot"><button class="secondary" type="button" data-close-dialog="config-dialog">取 消</button><button class="primary" id="confirm-config" type="button">确 定</button></div>
+    </dialog>
+
+    <dialog class="modal" id="parse-dialog" aria-labelledby="parse-dialog-title">
+      <div class="modal-head"><h2 id="parse-dialog-title">从URL解析</h2><button class="secondary" type="button" data-close-dialog="parse-dialog" aria-label="关闭URL解析">关闭</button></div>
+      <div class="modal-body">
+        <p class="helper">粘贴订阅转换链接后可回填参数；若输入的地址会重定向，点击确定后会请求该地址读取最终链接。</p>
+        <div class="field"><label class="field-label" for="parse-url-input">待解析的订阅链接:</label><textarea class="textarea modal-textarea" id="parse-url-input" maxlength="5000" spellcheck="false"></textarea></div>
+        <p class="form-error" id="parse-error" role="alert" aria-live="assertive"></p>
+      </div>
+      <div class="modal-foot"><button class="secondary" type="button" data-close-dialog="parse-dialog">取 消</button><button class="primary" id="confirm-parse-url" type="button">确 定</button></div>
+    </dialog>
+
   </main>
+  <script type="application/json" id="subweb-controls-data">{"clientTypes":{"Clash":"clash","Sing-Box":"singbox","Sing-Box-1.15":"singbox&singbox_version=1.15","ShadowRocket":"shadowrocket","Surge5/6":"surge&ver=5","V2Ray":"v2ray","Trojan":"trojan","ShadowsocksR":"ssr","混合订阅（mixed）":"mixed","Surfboard":"surfboard","Quantumult":"quan","Quantumult X":"quanx","Loon":"loon","Mellow":"mellow","Surge4":"surge&ver=4","Surge3":"surge&ver=3","ClashR":"clashr","Shadowsocks(SIP002)":"ss","Shadowsocks Android(SIP008)":"sssub","ShadowsocksD":"ssd","自动判断客户端":"auto"},"remoteConfig":[{"label":"通用","options":[{"label":"默认","value":"https://raw.githubusercontent.com/youshandefeiyang/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_NoAuto.ini"},{"label":"默认（自动测速）","value":"https://raw.githubusercontent.com/youshandefeiyang/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_AdblockPlus.ini"},{"label":"默认（索尼电视专用）","value":"https://raw.githubusercontent.com/youshandefeiyang/webcdn/main/SONY.ini"},{"label":"默认（附带用于 Clash 的 AdGuard DNS）","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/default_with_clash_adg.yml"},{"label":"ACL_全分组 Dream修改版","value":"https://raw.githubusercontent.com/WC-Dream/ACL4SSR/WD/Clash/config/ACL4SSR_Online_Full_Dream.ini"},{"label":"ACL_精简分组 Dream修改版","value":"https://raw.githubusercontent.com/WC-Dream/ACL4SSR/WD/Clash/config/ACL4SSR_Mini_Dream.ini"},{"label":"emby-TikTok-流媒体分组-去广告加强版","value":"https://raw.githubusercontent.com/justdoiting/ClashRule/main/GeneralClashRule.ini"},{"label":"流媒体通用分组","value":"https://raw.githubusercontent.com/cutethotw/ClashRule/main/GeneralClashRule.ini"}]},{"label":"ACL规则","options":[{"label":"ACL_默认版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online.ini"},{"label":"ACL_无测速版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_NoAuto.ini"},{"label":"ACL_去广告版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_AdblockPlus.ini"},{"label":"ACL_多国家版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_MultiCountry.ini"},{"label":"ACL_无Reject版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_NoReject.ini"},{"label":"ACL_无测速精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini_NoAuto.ini"},{"label":"ACL_全分组版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full.ini"},{"label":"ACL_全分组谷歌版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_Google.ini"},{"label":"ACL_全分组多模式版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_MultiMode.ini"},{"label":"ACL_全分组奈飞版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_Netflix.ini"},{"label":"ACL_精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini.ini"},{"label":"ACL_去广告精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini_AdblockPlus.ini"},{"label":"ACL_Fallback精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini_Fallback.ini"},{"label":"ACL_多国家精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini_MultiCountry.ini"},{"label":"ACL_多模式精简版","value":"https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Mini_MultiMode.ini"}]},{"label":"全网搜集规则","options":[{"label":"常规规则","value":"https://raw.githubusercontent.com/flyhigherpi/merlinclash_clash_related/master/Rule_config/ZHANG.ini"},{"label":"酷酷自用","value":"https://raw.githubusercontent.com/xiaoshenxian233/cool/rule/complex.ini"},{"label":"PharosPro无测速","value":"https://subweb.s3.fr-par.scw.cloud/RemoteConfig/special/phaors.ini"},{"label":"分区域故障转移","value":"https://raw.githubusercontent.com/flyhigherpi/merlinclash_clash_related/master/Rule_config/ZHANG_Area_Fallback.ini"},{"label":"分区域自动测速","value":"https://raw.githubusercontent.com/flyhigherpi/merlinclash_clash_related/master/Rule_config/ZHANG_Area_Urltest.ini"},{"label":"分区域无自动测速","value":"https://raw.githubusercontent.com/flyhigherpi/merlinclash_clash_related/master/Rule_config/ZHANG_Area_NoAuto.ini"},{"label":"OoHHHHHHH","value":"https://raw.githubusercontent.com/OoHHHHHHH/ini/master/config.ini"},{"label":"CFW-TAP","value":"https://raw.githubusercontent.com/OoHHHHHHH/ini/master/cfw-tap.ini"},{"label":"lhl77全分组（定期更新）","value":"https://raw.githubusercontent.com/lhl77/sub-ini/main/tsutsu-full.ini"},{"label":"lhl77简易版（定期更新）","value":"https://raw.githubusercontent.com/lhl77/sub-ini/main/tsutsu-mini-gfw.ini"},{"label":"ConnersHua 神机规则 Outbound","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/connershua_new.ini"},{"label":"ConnersHua 神机规则 Inbound 回国专用","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/connershua_backtocn.ini"},{"label":"lhie1 洞主规则（使用 Clash 分组规则）","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/lhie1_clash.ini"},{"label":"lhie1 洞主规则完整版","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/lhie1_dler.ini"},{"label":"eHpo1 规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/ehpo1_main.ini"},{"label":"多策略组默认白名单模式","value":"https://raw.nameless13.com/api/public/dl/ROzQqi2S/white.ini"},{"label":"多策略组可以有效减少审计触发","value":"https://raw.nameless13.com/api/public/dl/ptLeiO3S/mayinggfw.ini"},{"label":"精简策略默认白名单","value":"https://raw.nameless13.com/api/public/dl/FWSh3dXz/easy3.ini"},{"label":"多策略增加SMTP策略","value":"https://raw.nameless13.com/api/public/dl/L_-vxO7I/youtube.ini"},{"label":"无策略入门推荐","value":"https://raw.nameless13.com/api/public/dl/zKF9vFbb/easy.ini"},{"label":"无策略入门推荐国家分组","value":"https://raw.nameless13.com/api/public/dl/E69bzCaE/easy2.ini"},{"label":"无策略仅IPIP CN + Final","value":"https://raw.nameless13.com/api/public/dl/XHr0miMg/ipip.ini"},{"label":"无策略魅影vip分组","value":"https://raw.nameless13.com/api/public/dl/BBnfb5lD/MAYINGVIP.ini"},{"label":"品云专属配置（仅香港区域分组）","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/Examine.ini"},{"label":"品云专属配置（全地域分组）","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/Examine_Full.ini"},{"label":"nzw9314 规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/nzw9314_custom.ini"},{"label":"maicoo-l 规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/maicoo-l_custom.ini"},{"label":"DlerCloud Platinum 李哥定制规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/dlercloud_lige_platinum.ini"},{"label":"DlerCloud Gold 李哥定制规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/dlercloud_lige_gold.ini"},{"label":"DlerCloud Silver 李哥定制规则","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/dlercloud_lige_silver.ini"},{"label":"ProxyStorage自用","value":"https://unpkg.com/proxy-script/config/Clash/clash.ini"},{"label":"ShellClash修改版规则 (by UlinoyaPed)","value":"https://github.com/UlinoyaPed/ShellClash/raw/master/rules/ShellClash.ini"}]},{"label":"各大机场规则","options":[{"label":"EXFLUX","value":"https://gist.github.com/jklolixxs/16964c46bad1821c70fa97109fd6faa2/raw/EXFLUX.ini"},{"label":"NaNoport","value":"https://gist.github.com/jklolixxs/32d4e9a1a5d18a92beccf3be434f7966/raw/NaNoport.ini"},{"label":"CordCloud","value":"https://gist.github.com/jklolixxs/dfbe0cf71ffc547557395c772836d9a8/raw/CordCloud.ini"},{"label":"BigAirport","value":"https://gist.github.com/jklolixxs/e2b0105c8be6023f3941816509a4c453/raw/BigAirport.ini"},{"label":"跑路云","value":"https://gist.github.com/jklolixxs/9f6989137a2cfcc138c6da4bd4e4cbfc/raw/PaoLuCloud.ini"},{"label":"WaveCloud","value":"https://gist.github.com/jklolixxs/fccb74b6c0018b3ad7b9ed6d327035b3/raw/WaveCloud.ini"},{"label":"几鸡","value":"https://gist.github.com/jklolixxs/bfd5061dceeef85e84401482f5c92e42/raw/JiJi.ini"},{"label":"四季加速","value":"https://gist.github.com/jklolixxs/6ff6e7658033e9b535e24ade072cf374/raw/SJ.ini"},{"label":"ImmTelecom","value":"https://gist.github.com/jklolixxs/24f4f58bb646ee2c625803eb916fe36d/raw/ImmTelecom.ini"},{"label":"AmyTelecom","value":"https://gist.github.com/jklolixxs/b53d315cd1cede23af83322c26ce34ec/raw/AmyTelecom.ini"},{"label":"LinkCube","value":"https://subweb.s3.fr-par.scw.cloud/RemoteConfig/customized/convenience.ini"},{"label":"Miaona","value":"https://gist.github.com/jklolixxs/ff8ddbf2526cafa568d064006a7008e7/raw/Miaona.ini"},{"label":"Foo&Friends","value":"https://gist.github.com/jklolixxs/df8fda1aa225db44e70c8ac0978a3da4/raw/Foo&Friends.ini"},{"label":"ABCloud","value":"https://gist.github.com/jklolixxs/b1f91606165b1df82e5481b08fd02e00/raw/ABCloud.ini"},{"label":"咸鱼","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/customized/xianyu.ini"},{"label":"便利店","value":"https://subweb.oss-cn-hongkong.aliyuncs.com/RemoteConfig/customized/convenience.ini"},{"label":"CNIX","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/SSRcloud.ini"},{"label":"Nirvana","value":"https://raw.githubusercontent.com/Mazetsz/ACL4SSR/master/Clash/config/V2rayPro.ini"},{"label":"V2Pro","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/V2Pro.ini"},{"label":"史迪仔-自动测速","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/Stitch.ini"},{"label":"史迪仔-负载均衡","value":"https://raw.githubusercontent.com/Mazeorz/airports/master/Clash/Stitch-Balance.ini"},{"label":"Maying","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/customized/maying.ini"},{"label":"Ytoo","value":"https://subweb.s3.fr-par.scw.cloud/RemoteConfig/customized/ytoo.ini"},{"label":"w8ves","value":"https://raw.nameless13.com/api/public/dl/M-We_Fn7/w8ves.ini"},{"label":"NyanCAT","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/customized/nyancat.ini"},{"label":"Nexitally","value":"https://subweb.s3.fr-par.scw.cloud/RemoteConfig/customized/nexitally.ini"},{"label":"SoCloud","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/customized/socloud.ini"},{"label":"ARK","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/customized/ark.ini"},{"label":"N3RO","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/n3ro_optimized.ini"},{"label":"Scholar","value":"https://gist.githubusercontent.com/tindy2013/1fa08640a9088ac8652dbd40c5d2715b/raw/scholar_optimized.ini"},{"label":"Flowercloud","value":"https://subweb.s3.fr-par.scw.cloud/RemoteConfig/customized/flower.ini"}]},{"label":"特殊","options":[{"label":"NeteaseUnblock","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/special/netease.ini"},{"label":"Basic","value":"https://raw.githubusercontent.com/SleepyHeeead/subconverter-config/master/remote-config/special/basic.ini"}]}]}</script>
   <script>
-    (function () {
-      "use strict";
-      var storageKey = "sce-console-lang";
-      var language = "zh-CN";
-      try {
-        var savedLanguage = window.localStorage.getItem(storageKey);
-        if (savedLanguage === "en" || savedLanguage === "zh-CN") language = savedLanguage;
-      } catch (_) { /* Language preference is optional when storage is unavailable. */ }
+(function () {
+  "use strict";
 
-      var root = document.documentElement;
-      var languageButton = document.getElementById("language-toggle");
-      var source = document.getElementById("source");
-      var target = document.getElementById("target");
-      var versionField = document.getElementById("surge-version");
-      var form = document.getElementById("link-form");
-      var formError = document.getElementById("form-error");
-      var emptyOutput = document.getElementById("output-empty");
-      var readyOutput = document.getElementById("output-ready");
-      var generatedUrl = document.getElementById("generated-url");
-      var openLink = document.getElementById("open-link");
-      var copyButton = document.getElementById("copy-link");
-      var outputMessage = document.getElementById("output-message");
-      function setLanguage(nextLanguage, persist) {
-        language = nextLanguage === "en" ? "en" : "zh-CN";
-        root.lang = language;
-        languageButton.textContent = language === "zh-CN" ? "EN" : "中文";
-        languageButton.setAttribute("aria-label", language === "zh-CN" ? "Switch language to English" : "切换为中文");
-        document.title = language === "zh-CN" ? "SubConverter-Extended · 订阅链接" : "SubConverter-Extended · Subscription Link";
-        document.querySelectorAll("[data-placeholder-zh]").forEach(function (element) {
-          element.placeholder = language === "zh-CN" ? element.dataset.placeholderZh : element.dataset.placeholderEn;
-        });
-        document.querySelectorAll("[data-label-zh][data-label-en]").forEach(function (element) {
-          var label = language === "zh-CN" ? element.dataset.labelZh : element.dataset.labelEn;
-          if (element.tagName === "OPTGROUP") element.label = label;
-          else element.textContent = label;
-        });
-        document.querySelectorAll("[data-aria-label-zh][data-aria-label-en]").forEach(function (element) {
-          element.setAttribute("aria-label", language === "zh-CN" ? element.dataset.ariaLabelZh : element.dataset.ariaLabelEn);
-        });
-        if (persist) {
-          try { window.localStorage.setItem(storageKey, language); } catch (_) { /* Continue without persistence. */ }
-        }
+  const controlData = JSON.parse(document.getElementById("subweb-controls-data").textContent);
+  const CONFIG_UPLOAD_API = "https://subapi.v1.mk/sub.php";
+  const LANG_KEY = "sce-console-lang";
+  const THEME_KEY = "sce-console-theme";
+  const root = document.documentElement;
+  const form = document.getElementById("link-form");
+  const source = document.getElementById("source");
+  const target = document.getElementById("target");
+  const remoteConfig = document.getElementById("remote-config");
+  const remoteConfigCustom = document.getElementById("remote-config-custom");
+  const formError = document.getElementById("form-error");
+  const outputEmpty = document.getElementById("output-empty");
+  const outputReady = document.getElementById("output-ready");
+  const generatedUrl = document.getElementById("generated-url");
+  const openLink = document.getElementById("open-link");
+  const outputMessage = document.getElementById("output-message");
+  const languageButton = document.getElementById("language-toggle");
+  const themeButton = document.getElementById("theme-toggle");
+  let language = "zh-CN";
+
+  try {
+    const savedLanguage = window.localStorage.getItem(LANG_KEY);
+    if (savedLanguage === "en" || savedLanguage === "zh-CN") language = savedLanguage;
+  } catch (_) { }
+
+  function addOption(select, label, value) {
+    const option = document.createElement("option");
+    option.textContent = label;
+    option.value = value;
+    select.appendChild(option);
+    return option;
+  }
+
+  Object.entries(controlData.clientTypes).forEach(function (entry) {
+    addOption(target, entry[0], entry[1]);
+  });
+  controlData.remoteConfig.forEach(function (group) {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = group.label;
+    group.options.forEach(function (item) {
+      const option = document.createElement("option");
+      option.textContent = item.label;
+      option.value = item.value;
+      optgroup.appendChild(option);
+    });
+    remoteConfig.appendChild(optgroup);
+  });
+  addOption(remoteConfig, "自定义…", "__custom__");
+
+  function setLanguage(nextLanguage, persist) {
+    language = nextLanguage === "en" ? "en" : "zh-CN";
+    root.lang = language;
+    languageButton.textContent = language === "zh-CN" ? "EN" : "中文";
+    languageButton.setAttribute("aria-label", language === "zh-CN" ? "Switch language to English" : "切换为中文");
+    document.title = "SubConverter-Extended";
+    document.querySelectorAll("[data-placeholder-zh]").forEach(function (element) {
+      element.placeholder = language === "zh-CN" ? element.dataset.placeholderZh : element.dataset.placeholderEn;
+    });
+    document.querySelectorAll("[data-label-zh][data-label-en]").forEach(function (element) {
+      const label = language === "zh-CN" ? element.dataset.labelZh : element.dataset.labelEn;
+      if (element.tagName === "OPTGROUP") element.label = label;
+      else element.textContent = label;
+    });
+    document.querySelectorAll("[data-aria-label-zh][data-aria-label-en]").forEach(function (element) {
+      element.setAttribute("aria-label", language === "zh-CN" ? element.dataset.ariaLabelZh : element.dataset.ariaLabelEn);
+    });
+    if (persist) {
+      try { window.localStorage.setItem(LANG_KEY, language); } catch (_) { }
+    }
+  }
+  setLanguage(language, false);
+  languageButton.addEventListener("click", function () {
+    setLanguage(language === "zh-CN" ? "en" : "zh-CN", true);
+  });
+
+  function setTheme(theme, persist) {
+    root.dataset.theme = theme;
+    if (persist) {
+      try { window.localStorage.setItem(THEME_KEY, theme); } catch (_) { }
+    }
+  }
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme, false);
+  } catch (_) { }
+  themeButton.addEventListener("click", function () {
+    const current = root.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setTheme(current === "dark" ? "light" : "dark", true);
+  });
+
+  function setUrlSelection(select, input, value) {
+    const exists = Array.from(select.options).some(function (option) { return option.value === value; });
+    if (exists) {
+      select.value = value;
+      input.value = "";
+    } else {
+      select.value = "__custom__";
+      input.value = value || "";
+    }
+    input.hidden = select.value !== "__custom__";
+  }
+
+  function selectedValue(select, input, fallback) {
+    if (select.value === "__custom__") return input.value.trim();
+    return select.value || fallback || "";
+  }
+
+  target.value = "clash";
+  remoteConfig.value = "https://raw.githubusercontent.com/youshandefeiyang/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_NoAuto.ini";
+  document.getElementById("diyua").value = "clash.meta/1.19.0";
+  remoteConfigCustom.hidden = true;
+  function syncCustomInputs() {
+    remoteConfigCustom.hidden = remoteConfig.value !== "__custom__";
+  }
+  syncCustomInputs();
+
+  function setMessage(message, state) {
+    outputMessage.textContent = message;
+    outputMessage.dataset.state = state || "";
+  }
+  function resetResult() {
+    outputReady.hidden = true;
+    outputEmpty.hidden = false;
+    generatedUrl.value = "";
+    openLink.href = "/sub";
+    setMessage("", "");
+  }
+  function validateHttpUrl(value, label) {
+    let parsed;
+    try { parsed = new URL(value); } catch (_) { throw new Error(label + "请填写有效的 URL。"); }
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") throw new Error(label + "请使用 HTTP 或 HTTPS 地址。");
+    return parsed;
+  }
+  async function copyText(value, field) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return true;
       }
-      setLanguage(language, false);
-      languageButton.addEventListener("click", function () {
-        setLanguage(language === "zh-CN" ? "en" : "zh-CN", true);
-      });
-
-      function announce(message, state) {
-        outputMessage.textContent = message;
-        outputMessage.dataset.state = state || "";
+      if (field) {
+        field.focus();
+        field.select();
       }
-      function resetResult() {
-        if (readyOutput.hidden) return;
-        readyOutput.hidden = true;
-        emptyOutput.hidden = false;
-        generatedUrl.value = "";
-        openLink.href = "/sub";
-        announce("", "");
-        copyButton.disabled = false;
-      }
-      function updateTargetOptions() {
-        versionField.hidden = target.value !== "surge";
-      }
-      target.addEventListener("change", updateTargetOptions);
-      updateTargetOptions();
-      form.querySelectorAll("input, textarea, select").forEach(function (control) {
-        function handleEdit() {
-          formError.textContent = "";
-          resetResult();
-        }
-        control.addEventListener("input", handleEdit);
-        control.addEventListener("change", handleEdit);
-      });
+      return document.execCommand("copy");
+    } catch (_) {
+      if (field) { field.focus(); field.select(); }
+      return false;
+    }
+  }
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        formError.textContent = "";
-        var sourceValue = source.value.trim();
-        if (!sourceValue) {
-          formError.textContent = language === "zh-CN" ? "请先填写订阅来源。" : "Enter a subscription source first.";
-          source.focus();
-          return;
-        }
-        if (!target.value) {
-          formError.textContent = language === "zh-CN" ? "请选择目标客户端格式。" : "Choose a client target format.";
-          target.focus();
-          return;
-        }
+  function buildSubscriptionUrl() {
+    const sourceValue = source.value.trim();
+    if (!sourceValue) throw new Error("请先填写订阅链接。");
+    if (!target.value) throw new Error("请选择生成类型。");
+    const endpoint = new URL("/sub", window.location.origin);
+    const params = endpoint.searchParams;
+    const targetParts = target.value.split("&");
+    params.set("target", targetParts.shift());
+    targetParts.forEach(function (pair) {
+      const splitAt = pair.indexOf("=");
+      if (splitAt < 0) params.set(pair, "");
+      else params.set(pair.slice(0, splitAt), pair.slice(splitAt + 1));
+    });
+    params.set("url", sourceValue.replace(/\r\n|\r|\n/g, "|"));
+    const checked = function (id) { return document.getElementById(id).checked; };
+    params.set("insert", String(checked("insert")));
 
-        var output = new URL("/sub", window.location.origin);
-        output.searchParams.set("target", target.value);
-        output.searchParams.set("url", sourceValue);
-        var sourceCount = sourceValue.split("|").filter(function (source) {
-          return source.trim() !== "";
-        }).length;
-        if (sourceCount > 1 && (target.value === "clash" || target.value === "clashr")) {
-          output.searchParams.set("list", "true");
-        }
-        ["include", "exclude", "rename"].forEach(function (name) {
-          var value = form.elements.namedItem(name).value.trim();
-          if (value) output.searchParams.set(name, value);
-        });
-        ["emoji", "udp", "tfo", "sort", "scv", "tls13"].forEach(function (name) {
-          if (form.elements.namedItem(name).checked) output.searchParams.set(name, "true");
-        });
-        if (target.value === "surge") {
-          var version = form.elements.namedItem("ver").value.trim();
-          if (version) output.searchParams.set("ver", version);
-        }
+    const configValue = selectedValue(remoteConfig, remoteConfigCustom, "");
+    if (configValue) {
+      validateHttpUrl(configValue, "远程配置地址");
+      params.set("config", configValue);
+    }
+    ["exclude", "include", "filename", "rename"].forEach(function (name) {
+      const value = document.getElementById(name).value.trim();
+      if (value) params.set(name, value);
+    });
+    const interval = document.getElementById("interval").value.trim();
+    if (interval) {
+      const seconds = Number(interval) * 86400;
+      if (!Number.isFinite(seconds) || seconds < 0) throw new Error("更新间隔需要填写大于等于 0 的天数。");
+      params.set("interval", String(seconds));
+    }
+    const deviceId = document.getElementById("dev-id").value.trim();
+    if (deviceId) params.set("dev_id", deviceId);
+    ["append-type", "diydns", "tls13", "sort"].forEach(function (id) {
+      if (checked(id)) params.set(document.getElementById(id).name, "true");
+    });
+    ["emoji", "node-list", "xudp", "udp", "tfo", "expand", "scv", "fdn"].forEach(function (id) {
+      params.set(document.getElementById(id).name, String(checked(id)));
+    });
+    const baseTarget = target.value.split("&")[0];
+    if (baseTarget === "surge" && checked("surge-doh")) params.set("surge.doh", "true");
+    if (baseTarget === "clash") {
+      if (checked("clash-doh")) params.set("clash.doh", "true");
+      params.set("new_name", String(checked("new-name")));
+      if (!checked("node-list")) params.set("expand_nodes", "true");
+    }
+    if (target.value === "singbox" && checked("singbox-ipv6")) params.set("singbox.ipv6", "1");
+    const ua = document.getElementById("diyua").value.trim();
+    if (ua) params.set("diyua", ua);
+    return endpoint;
+  }
 
-        generatedUrl.value = output.href;
-        openLink.href = output.href;
-        emptyOutput.hidden = true;
-        readyOutput.hidden = false;
-        announce(language === "zh-CN" ? "链接已生成。" : "Link ready.", "success");
-      });
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    formError.textContent = "";
+    try {
+      const url = buildSubscriptionUrl();
+      generatedUrl.value = url.href;
+      openLink.href = url.href;
+      outputEmpty.hidden = true;
+      outputReady.hidden = false;
+      const copied = await copyText(url.href, generatedUrl);
+      setMessage(copied ? "订阅链接已生成并复制。" : "订阅链接已生成；可从文本框复制。", copied ? "success" : "error");
+    } catch (error) {
+      formError.textContent = error.message || "请检查填写内容。";
+      const focusTarget = !source.value.trim() ? source : !target.value ? target : null;
+      if (focusTarget) focusTarget.focus();
+    }
+  });
 
-      copyButton.addEventListener("click", async function () {
-        var copied = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(generatedUrl.value);
-            copied = true;
-          } else {
-            generatedUrl.focus();
-            generatedUrl.select();
-            copied = document.execCommand("copy");
-          }
-        } catch (_) { copied = false; }
-        announce(copied
-          ? (language === "zh-CN" ? "已复制到剪贴板。" : "Copied to clipboard.")
-          : (language === "zh-CN" ? "自动复制未完成，请选中地址后复制。" : "Copy was unavailable. Select the address and copy it."), copied ? "success" : "error");
-        if (!copied) generatedUrl.focus();
-      });
-    })();
+  document.getElementById("copy-link").addEventListener("click", async function () {
+    const copied = await copyText(generatedUrl.value, generatedUrl);
+    setMessage(copied ? "已复制到剪贴板。" : "请选中地址后复制。", copied ? "success" : "error");
+  });
+
+  function selectControl(control, selector) {
+    control.addEventListener("change", function () {
+      selector.hidden = control.value !== "__custom__";
+    });
+  }
+  selectControl(remoteConfig, remoteConfigCustom);
+
+  const watchedControls = document.querySelectorAll("#source, #target, #remote-config, #remote-config-custom, #advanced-options input");
+  watchedControls.forEach(function (control) {
+    function onEdit() {
+      formError.textContent = "";
+      resetResult();
+      syncCustomInputs();
+    }
+    control.addEventListener("input", onEdit);
+    control.addEventListener("change", onEdit);
+  });
+
+  const configDialog = document.getElementById("config-dialog");
+  const configError = document.getElementById("config-error");
+  let activeConfigTab = "remote";
+  function setConfigTab(name) {
+    activeConfigTab = name;
+    document.querySelectorAll("[data-config-tab]").forEach(function (button) {
+      const active = button.dataset.configTab === name;
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    document.querySelectorAll(".tab-panel").forEach(function (panel) {
+      panel.hidden = panel.id !== "config-panel-" + name;
+    });
+    document.getElementById("confirm-config").disabled = name !== "remote" || !document.getElementById("upload-config").value.trim();
+    configError.textContent = name === "remote" ? "" : "JS排序节点与JS筛选节点为暂停功能。";
+  }
+  document.querySelectorAll("[data-config-tab]").forEach(function (button) {
+    button.addEventListener("click", function () { setConfigTab(button.dataset.configTab); });
+  });
+  document.getElementById("upload-config").addEventListener("input", function () {
+    document.getElementById("confirm-config").disabled = activeConfigTab !== "remote" || !this.value.trim();
+  });
+  document.querySelectorAll("[data-close-dialog]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const dialog = document.getElementById(button.dataset.closeDialog);
+      if (dialog && dialog.open) dialog.close();
+    });
+  });
+  document.getElementById("custom-config-button").addEventListener("click", function () {
+    setConfigTab("remote");
+    configError.textContent = "";
+    configDialog.showModal();
+  });
+  document.getElementById("confirm-config").addEventListener("click", async function () {
+    const content = document.getElementById("upload-config").value;
+    if (activeConfigTab !== "remote" || !content.trim()) return;
+    const notice = "配置文本将发送到托管 API：\n" + CONFIG_UPLOAD_API + "\n\n继续上传？";
+    if (!window.confirm(notice)) return;
+    const button = this;
+    button.disabled = true;
+    button.textContent = "正在上传…";
+    configError.textContent = "";
+    try {
+      const body = new FormData();
+      body.append("config", encodeURIComponent(content));
+      const response = await fetch(CONFIG_UPLOAD_API, { method: "POST", body: body });
+      const result = await response.json();
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      if (Number(result.code) !== 0 || !result.data) throw new Error(result.msg || "配置托管服务未返回配置地址。");
+      setUrlSelection(remoteConfig, remoteConfigCustom, result.data);
+      syncCustomInputs();
+      resetResult();
+      const copied = await copyText(result.data, remoteConfigCustom);
+      configDialog.close();
+      formError.textContent = copied ? "远程配置地址已添加并复制。" : "远程配置已添加；可从远程配置字段复制地址。";
+    } catch (error) {
+      configError.textContent = "远程配置上传失败：" + (error.message || "请求未完成。");
+    } finally {
+      button.textContent = "确 定";
+      button.disabled = activeConfigTab !== "remote" || !document.getElementById("upload-config").value.trim();
+    }
+  });
+
+  const parseDialog = document.getElementById("parse-dialog");
+  const parseInput = document.getElementById("parse-url-input");
+  const parseError = document.getElementById("parse-error");
+  document.getElementById("parse-url-button").addEventListener("click", function () {
+    parseError.textContent = "";
+    parseDialog.showModal();
+  });
+
+  async function resolveSubscriptionUrl(raw) {
+    let inputUrl = validateHttpUrl(raw, "待解析链接");
+    if (inputUrl.searchParams.has("target")) return inputUrl;
+    const response = await fetch(inputUrl.href, { method: "GET", redirect: "follow" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return validateHttpUrl(response.url || inputUrl.href, "解析结果");
+  }
+
+  function updateCheckboxFromParam(id, params, name, truthValue) {
+    if (!params.has(name)) return;
+    const value = params.get(name);
+    document.getElementById(id).checked = truthValue ? value === truthValue : value === "true";
+  }
+
+  function populateFromUrl(url) {
+    const params = url.searchParams;
+    if (params.has("target")) {
+      const rawTarget = params.get("target");
+      let choice = rawTarget;
+      if (rawTarget === "surge") choice = "surge&ver=" + (params.get("ver") || "5");
+      if (rawTarget === "singbox" && params.get("singbox_version") === "1.15") choice = "singbox&singbox_version=1.15";
+      if (Array.from(target.options).some(function (option) { return option.value === choice; })) target.value = choice;
+    }
+    if (params.has("url")) source.value = params.get("url");
+    if (params.has("config")) setUrlSelection(remoteConfig, remoteConfigCustom, params.get("config"));
+    [["exclude", "exclude"], ["include", "include"], ["filename", "filename"], ["rename", "rename"], ["diyua", "diyua"], ["dev_id", "dev-id"]].forEach(function (pair) {
+      if (params.has(pair[0])) document.getElementById(pair[1]).value = params.get(pair[0]);
+    });
+    if (params.has("interval")) document.getElementById("interval").value = String(Math.ceil(Number(params.get("interval")) / 86400));
+    updateCheckboxFromParam("insert", params, "insert");
+    updateCheckboxFromParam("emoji", params, "emoji");
+    updateCheckboxFromParam("node-list", params, "list");
+    updateCheckboxFromParam("udp", params, "udp");
+    updateCheckboxFromParam("xudp", params, "xudp");
+    updateCheckboxFromParam("tfo", params, "tfo");
+    updateCheckboxFromParam("sort", params, "sort");
+    updateCheckboxFromParam("clash-doh", params, "clash.doh");
+    updateCheckboxFromParam("diydns", params, "diydns");
+    updateCheckboxFromParam("surge-doh", params, "surge.doh");
+    updateCheckboxFromParam("tls13", params, "tls13");
+    updateCheckboxFromParam("expand", params, "expand");
+    updateCheckboxFromParam("new-name", params, "new_name");
+    updateCheckboxFromParam("scv", params, "scv");
+    updateCheckboxFromParam("fdn", params, "fdn");
+    updateCheckboxFromParam("append-type", params, "append_type");
+    updateCheckboxFromParam("singbox-ipv6", params, "singbox.ipv6", "1");
+    syncCustomInputs();
+    resetResult();
+  }
+
+  document.getElementById("confirm-parse-url").addEventListener("click", async function () {
+    parseError.textContent = "";
+    const raw = parseInput.value.trim();
+    if (!raw) { parseError.textContent = "请先填写待解析的订阅链接。"; return; }
+    const button = this;
+    button.disabled = true;
+    const oldText = button.textContent;
+    button.textContent = "正在解析…";
+    try {
+      const url = await resolveSubscriptionUrl(raw);
+      if (!url.searchParams.has("target")) throw new Error("地址中没有可解析的 target 参数。");
+      populateFromUrl(url);
+      parseDialog.close();
+      formError.textContent = "链接参数已回填；检查后即可生成新的订阅链接。";
+    } catch (error) {
+      parseError.textContent = "解析失败：" + (error.message || "请求未完成。");
+    } finally {
+      button.disabled = false;
+      button.textContent = oldText;
+    }
+  });
+
+  document.querySelectorAll("dialog.modal").forEach(function (dialog) {
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
+  setConfigTab("remote");
+})();
+
   </script>
 </body>
 </html>
